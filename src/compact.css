@@ -1,0 +1,102 @@
+/* Density overrides: small chrome, large pitch chart. */
+:root { --chrome: 150px; }
+body .sidebar { padding-block: 2px; gap: 4px; }
+body .brand img { width: 30px; height: 30px; }
+body .nav-item { min-height: 34px; padding-block: 2px; }
+body .topbar { min-height: 32px; padding-block: 0; }
+body .topbar button, body .language-switch { min-height: 30px; height: 30px; }
+body .page-heading, body .bottom-tip { display: none; }
+body .workspace { gap: 6px; }
+body .card-header { min-height: 0; padding: 6px 10px; }
+body .button { min-height: 34px !important; height: 34px; padding-block: 0 !important; }
+body .icon-button, body .round-button { width: 30px; height: 30px; min-width: 30px; min-height: 30px; }
+body select, body input[type="number"] { min-height: 30px; height: 30px; padding-block: 0; }
+
+/* Chart with floating readouts */
+body .workspace .tuner-card .pitch-chart,
+body[data-mode] .workspace .tuner-card .pitch-chart {
+  position: relative; margin: 0; height: max(300px, calc(100dvh - var(--chrome)));
+}
+body[data-mode="match"] { --chrome: 340px; }
+body[data-mode="songs"] { --chrome: 290px; }
+body .chart-hud {
+  position: absolute; z-index: 3; inset: 4px 6px auto 6px; display: flex;
+  align-items: flex-start; gap: 6px; pointer-events: none;
+}
+body .chart-hud button, body .chart-hud select { pointer-events: auto; }
+body .chart-hud .pitch-readout { display: contents; }
+body .chart-hud .readout-label { display: none; }
+body .chart-hud .current-pitch, body .chart-hud .tuning-readout {
+  display: flex; flex-direction: column; margin: 0; padding: 0; border: 0;
+  line-height: 1.2; min-width: 0;
+}
+body .chart-hud .current-pitch { order: 0; width: 62px; }
+body .chart-hud .tuning-readout { order: 2; flex: 1; align-items: flex-end; text-align: right; }
+body .chart-hud #live-note, body .chart-hud #live-cents { font-size: 18px; line-height: 1.1; margin: 0; }
+body .chart-hud .pitch-hz, body .chart-hud #tuning-status, body .chart-hud #live-cents small { font-size: 9px; margin: 0; }
+body .chart-hud .practice-options { order: 1; flex-wrap: nowrap; padding: 0; gap: 3px; font-size: 10px; }
+body .chart-hud .practice-options label { font-size: 0; }
+body .chart-hud .practice-options label select { font-size: 10px; }
+body .chart-hud .practice-options :is(select, button) { height: 26px; min-height: 26px; min-width: 26px; }
+body .chart-hud .chart-tools { order: 3; display: flex; margin: 0; }
+body .chart-hud .status { display: none; }
+body .chart-hud .chart-expand-button { width: 28px; height: 28px; min-height: 28px; padding: 0; justify-content: center; }
+body .chart-hud .chart-expand-button span { display: none; }
+body .tuner-card > .card-header { display: none; }
+body .pitch-chart #cent-scale { position: absolute; z-index: 2; inset: 38px 40px auto; margin: 0; padding: 0; pointer-events: none; }
+body .pitch-chart #cent-scale[hidden] { display: none; }
+body .pitch-chart .scale-track { height: 9px; }
+body .pitch-chart #cent-pointer { height: 17px; top: -4px; }
+body .pitch-chart .scale-labels { margin-top: 2px; font-size: 8px; }
+body .pitch-chart .chart-legend { bottom: 1px; top: auto; font-size: 8px; margin: 0; padding: 0 6px; }
+body .pitch-chart .chart-window { display: none; }
+body .chart-empty .empty-mic { display: none; }
+body .chart-empty strong { font-size: 12px; }
+body .chart-empty > span:last-child { font-size: 10px; }
+body .tuner-bottom { padding: 4px 8px; margin: 0; gap: 6px; }
+body .tuner-bottom #microphone-help { display: none; }
+
+/* Note matching: one card */
+body .tuner-card .keyboard-card { border: 0; border-radius: 0; margin: 0; flex-shrink: 0; }
+body .keyboard-card > .card-header { justify-content: flex-end; padding: 2px 8px; }
+body .keyboard-card > .card-header h2, body .keyboard-footer > span:last-child { display: none; }
+body .keyboard-card .target-dock {
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+  gap: 4px; margin: 0 8px; padding: 4px 6px;
+}
+body .keyboard-card .dock-label { display: block; font-size: 9px; }
+body .keyboard-card .target-frequency { margin: 0; }
+body .keyboard-card .target-selector { margin: 0; padding: 0; gap: 8px; }
+body .keyboard-card .target-selector strong { font-size: 22px; }
+body .keyboard-card #target-solfege { display: none; }
+body .keyboard-card .play-reference { width: auto; margin: 0; padding-inline: 8px; white-space: nowrap; }
+body .keyboard-card .round-button { width: 28px; min-width: 28px; }
+body .keyboard-card .keyboard-wrap { margin: 4px 0 0; padding-block: 0; }
+body .keyboard-card .keyboard { height: 82px; min-height: 0; }
+body .keyboard-card .keyboard-footer { padding: 0 8px; margin: 0; }
+body .keyboard-card .keyboard-footer button { min-height: 24px; font-size: 10px; }
+
+/* Score is its own card */
+body .workspace > .song-practice-dock { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 6px 10px; }
+body .workspace > .song-practice-dock[hidden] { display: none; }
+body .song-practice-dock .score-controls { margin: 0; padding: 0; gap: 8px; }
+body .song-practice-dock .song-transport { margin: 6px 0 0; }
+body .song-practice-dock .song-feedback { padding: 2px 0; margin: 0; }
+
+/* Fullscreen */
+body .chart-focus-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: 100dvh; border: 0; border-radius: 0; }
+body .chart-focus-dialog .tuner-card .pitch-chart,
+body[data-mode] .chart-focus-dialog .tuner-card .pitch-chart { flex: 1; height: auto; min-height: 120px; }
+body[data-mode="songs"] .chart-focus-dialog .tuner-card > :not(.pitch-chart, .song-transport, .audio-error) { display: none; }
+body[data-mode="songs"] .chart-focus-dialog :is(.practice-options, .chart-legend) { display: none; }
+body .chart-focus-dialog .song-transport {
+  display: flex; flex-shrink: 0; gap: 8px; margin: 0;
+  padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+}
+body .chart-focus-dialog .song-transport .button { flex: 1; }
+
+body .octave-switch button, body .keyboard-card .round-button {
+  width: 28px; min-width: 28px; height: 28px !important; min-height: 28px !important; padding: 0;
+}
+body[data-mode="match"] .workspace .tuner-card .pitch-chart { height: max(220px, calc(100dvh - var(--chrome))); }
+body[data-mode="match"] .chart-focus-dialog .tuner-card .pitch-chart { height: auto; }

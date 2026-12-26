@@ -1,5 +1,7 @@
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import english from "./en.json";
+
+beforeEach(() => localStorage.clear());
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -8,11 +10,11 @@ afterEach(() => {
   vi.resetModules();
 });
 
-it("defaults to Chinese and ignores unsupported language codes", async () => {
+it("defaults to English and ignores unsupported language codes", async () => {
   history.replaceState(null, "", "/?lang=fr");
   const { language, t } = await import("./i18n");
-  expect(language).toBe("zh-CN");
-  expect(t("播放 {0}", "C4")).toBe("播放 C4");
+  expect(language).toBe("en");
+  expect(t("播放 {0}", "C4")).not.toBe("播放 C4");
 });
 
 it("uses a saved preference without rewriting custom score titles", async () => {
@@ -35,7 +37,7 @@ it("works with storage disabled", async () => {
   vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
     throw new Error("blocked");
   });
-  expect((await import("./i18n")).language).toBe("zh-CN");
+  expect((await import("./i18n")).language).toBe("en");
 });
 
 it("keeps all interpolation slots in English messages", () => {

@@ -234,6 +234,7 @@ const originalDialogClose = Object.getOwnPropertyDescriptor(
 
 beforeAll(async () => {
   localStorage.clear();
+  localStorage.setItem("auralis-language", "zh-CN");
   history.replaceState(null, "", "#tuner");
   document.body.innerHTML = '<div id="app"></div>';
   vi.stubGlobal(
@@ -763,8 +764,8 @@ describe("practice room integration", () => {
       number,
       number,
     ];
-    expect(firstX).toBeCloseTo(53 + 0.85 * (776 - 53));
-    expect(lastX).toBeCloseTo(53 + 0.95 * (776 - 53));
+    expect(firstX).toBeCloseTo(27 + 0.85 * (792 - 27));
+    expect(lastX).toBeCloseTo(27 + 0.95 * (792 - 27));
     expect(firstY).toBeGreaterThan(lastY);
     expect(firstY).toBeLessThan(366);
     expect(lastY).toBeGreaterThan(20);
@@ -789,6 +790,17 @@ describe("practice room integration", () => {
     expect(canvasContext.restore).toHaveBeenCalledOnce();
   });
 
+  it("shows only the chart and transport in fullscreen melody practice", async () => {
+    await click('[data-view="songs"]');
+    const card = element(".tuner-card");
+    const transport = element(".song-transport");
+    expect(card.contains(element("#score-select"))).toBe(false);
+    await click("#chart-expand-button");
+    expect(transport.parentElement).toBe(card);
+    await click("#chart-expand-button");
+    expect(element("#song-practice-dock").contains(transport)).toBe(true);
+  });
+
   it("restores the same chart after the expand button and native Escape cancel event", async () => {
     const card = element(".tuner-card");
     const canvas = element("#pitch-canvas");
@@ -796,9 +808,6 @@ describe("practice room integration", () => {
       element("#target-note"),
       element("#target-frequency"),
       element("#reference-button"),
-      element("#score-select"),
-      element("#listen-button"),
-      element("#practice-button"),
     ];
     const dialog = element<HTMLDialogElement>("#chart-focus-dialog");
     await click("#chart-expand-button");

@@ -8,11 +8,11 @@ function currentLanguage(): Language {
   const requested = new URLSearchParams(window.location.search).get("lang");
   if (requested === "en" || requested === "zh-CN") return requested;
   try {
-    if (localStorage.getItem(preference) === "en") return "en";
+    if (localStorage.getItem(preference) === "zh-CN") return "zh-CN";
   } catch {
     // Private browsing may allow URL preferences only.
   }
-  return "zh-CN";
+  return "en";
 }
 
 export const language = currentLanguage();

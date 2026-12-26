@@ -1,0 +1,345 @@
+diff --git a/index.html b/index.html
+index a7face0..3f65032 100644
+--- a/index.html
++++ b/index.html
+@@ -1,5 +1,5 @@
+ <!doctype html>
+-<html lang="zh-CN">
++<html lang="en">
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+diff --git a/src/compact.css b/src/compact.css
+new file mode 100644
+index 0000000..4f9f8b8
+--- /dev/null
++++ b/src/compact.css
+@@ -0,0 +1,102 @@
++/* Density overrides: small chrome, large pitch chart. */
++:root { --chrome: 150px; }
++body .sidebar { padding-block: 2px; gap: 4px; }
++body .brand img { width: 30px; height: 30px; }
++body .nav-item { min-height: 34px; padding-block: 2px; }
++body .topbar { min-height: 32px; padding-block: 0; }
++body .topbar button, body .language-switch { min-height: 30px; height: 30px; }
++body .page-heading, body .bottom-tip { display: none; }
++body .workspace { gap: 6px; }
++body .card-header { min-height: 0; padding: 6px 10px; }
++body .button { min-height: 34px !important; height: 34px; padding-block: 0 !important; }
++body .icon-button, body .round-button { width: 30px; height: 30px; min-width: 30px; min-height: 30px; }
++body select, body input[type="number"] { min-height: 30px; height: 30px; padding-block: 0; }
++
++/* Chart with floating readouts */
++body .workspace .tuner-card .pitch-chart,
++body[data-mode] .workspace .tuner-card .pitch-chart {
++  position: relative; margin: 0; height: max(300px, calc(100dvh - var(--chrome)));
++}
++body[data-mode="match"] { --chrome: 340px; }
++body[data-mode="songs"] { --chrome: 290px; }
++body .chart-hud {
++  position: absolute; z-index: 3; inset: 4px 6px auto 6px; display: flex;
++  align-items: flex-start; gap: 6px; pointer-events: none;
++}
++body .chart-hud button, body .chart-hud select { pointer-events: auto; }
++body .chart-hud .pitch-readout { display: contents; }
++body .chart-hud .readout-label { display: none; }
++body .chart-hud .current-pitch, body .chart-hud .tuning-readout {
++  display: flex; flex-direction: column; margin: 0; padding: 0; border: 0;
++  line-height: 1.2; min-width: 0;
++}
++body .chart-hud .current-pitch { order: 0; width: 62px; }
++body .chart-hud .tuning-readout { order: 2; flex: 1; align-items: flex-end; text-align: right; }
++body .chart-hud #live-note, body .chart-hud #live-cents { font-size: 18px; line-height: 1.1; margin: 0; }
++body .chart-hud .pitch-hz, body .chart-hud #tuning-status, body .chart-hud #live-cents small { font-size: 9px; margin: 0; }
++body .chart-hud .practice-options { order: 1; flex-wrap: nowrap; padding: 0; gap: 3px; font-size: 10px; }
++body .chart-hud .practice-options label { font-size: 0; }
++body .chart-hud .practice-options label select { font-size: 10px; }
++body .chart-hud .practice-options :is(select, button) { height: 26px; min-height: 26px; min-width: 26px; }
++body .chart-hud .chart-tools { order: 3; display: flex; margin: 0; }
++body .chart-hud .status { display: none; }
++body .chart-hud .chart-expand-button { width: 28px; height: 28px; min-height: 28px; padding: 0; justify-content: center; }
++body .chart-hud .chart-expand-button span { display: none; }
++body .tuner-card > .card-header { display: none; }
++body .pitch-chart #cent-scale { position: absolute; z-index: 2; inset: 38px 40px auto; margin: 0; padding: 0; pointer-events: none; }
++body .pitch-chart #cent-scale[hidden] { display: none; }
++body .pitch-chart .scale-track { height: 9px; }
++body .pitch-chart #cent-pointer { height: 17px; top: -4px; }
++body .pitch-chart .scale-labels { margin-top: 2px; font-size: 8px; }
++body .pitch-chart .chart-legend { bottom: 1px; top: auto; font-size: 8px; margin: 0; padding: 0 6px; }
++body .pitch-chart .chart-window { display: none; }
++body .chart-empty .empty-mic { display: none; }
++body .chart-empty strong { font-size: 12px; }
++body .chart-empty > span:last-child { font-size: 10px; }
++body .tuner-bottom { padding: 4px 8px; margin: 0; gap: 6px; }
++body .tuner-bottom #microphone-help { display: none; }
++
++/* Note matching: one card */
++body .tuner-card .keyboard-card { border: 0; border-radius: 0; margin: 0; flex-shrink: 0; }
++body .keyboard-card > .card-header { justify-content: flex-end; padding: 2px 8px; }
++body .keyboard-card > .card-header h2, body .keyboard-footer > span:last-child { display: none; }
++body .keyboard-card .target-dock {
++  display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
++  gap: 4px; margin: 0 8px; padding: 4px 6px;
++}
++body .keyboard-card .dock-label { display: block; font-size: 9px; }
++body .keyboard-card .target-frequency { margin: 0; }
++body .keyboard-card .target-selector { margin: 0; padding: 0; gap: 8px; }
++body .keyboard-card .target-selector strong { font-size: 22px; }
++body .keyboard-card #target-solfege { display: none; }
++body .keyboard-card .play-reference { width: auto; margin: 0; padding-inline: 8px; white-space: nowrap; }
++body .keyboard-card .round-button { width: 28px; min-width: 28px; }
++body .keyboard-card .keyboard-wrap { margin: 4px 0 0; padding-block: 0; }
++body .keyboard-card .keyboard { height: 82px; min-height: 0; }
++body .keyboard-card .keyboard-footer { padding: 0 8px; margin: 0; }
++body .keyboard-card .keyboard-footer button { min-height: 24px; font-size: 10px; }
++
++/* Score is its own card */
++body .workspace > .song-practice-dock { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 6px 10px; }
++body .workspace > .song-practice-dock[hidden] { display: none; }
++body .song-practice-dock .score-controls { margin: 0; padding: 0; gap: 8px; }
++body .song-practice-dock .song-transport { margin: 6px 0 0; }
++body .song-practice-dock .song-feedback { padding: 2px 0; margin: 0; }
++
++/* Fullscreen */
++body .chart-focus-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: 100dvh; border: 0; border-radius: 0; }
++body .chart-focus-dialog .tuner-card .pitch-chart,
++body[data-mode] .chart-focus-dialog .tuner-card .pitch-chart { flex: 1; height: auto; min-height: 120px; }
++body[data-mode="songs"] .chart-focus-dialog .tuner-card > :not(.pitch-chart, .song-transport, .audio-error) { display: none; }
++body[data-mode="songs"] .chart-focus-dialog :is(.practice-options, .chart-legend) { display: none; }
++body .chart-focus-dialog .song-transport {
++  display: flex; flex-shrink: 0; gap: 8px; margin: 0;
++  padding: 6px 8px max(6px, env(safe-area-inset-bottom));
++}
++body .chart-focus-dialog .song-transport .button { flex: 1; }
++
++body .octave-switch button, body .keyboard-card .round-button {
++  width: 28px; min-width: 28px; height: 28px !important; min-height: 28px !important; padding: 0;
++}
++body[data-mode="match"] .workspace .tuner-card .pitch-chart { height: max(220px, calc(100dvh - var(--chrome))); }
++body[data-mode="match"] .chart-focus-dialog .tuner-card .pitch-chart { height: auto; }
+diff --git a/src/i18n.test.ts b/src/i18n.test.ts
+index 3d84a37..a3576fb 100644
+--- a/src/i18n.test.ts
++++ b/src/i18n.test.ts
+@@ -1,6 +1,8 @@
+-import { afterEach, expect, it, vi } from "vitest";
++import { afterEach, beforeEach, expect, it, vi } from "vitest";
+ import english from "./en.json";
+ 
++beforeEach(() => localStorage.clear());
++
+ afterEach(() => {
+   vi.restoreAllMocks();
+   localStorage.clear();
+@@ -8,11 +10,11 @@ afterEach(() => {
+   vi.resetModules();
+ });
+ 
+-it("defaults to Chinese and ignores unsupported language codes", async () => {
++it("defaults to English and ignores unsupported language codes", async () => {
+   history.replaceState(null, "", "/?lang=fr");
+   const { language, t } = await import("./i18n");
+-  expect(language).toBe("zh-CN");
+-  expect(t("播放 {0}", "C4")).toBe("播放 C4");
++  expect(language).toBe("en");
++  expect(t("播放 {0}", "C4")).not.toBe("播放 C4");
+ });
+ 
+ it("uses a saved preference without rewriting custom score titles", async () => {
+@@ -35,7 +37,7 @@ it("works with storage disabled", async () => {
+   vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+     throw new Error("blocked");
+   });
+-  expect((await import("./i18n")).language).toBe("zh-CN");
++  expect((await import("./i18n")).language).toBe("en");
+ });
+ 
+ it("keeps all interpolation slots in English messages", () => {
+diff --git a/src/i18n.ts b/src/i18n.ts
+index 1776b7d..008b4d7 100644
+--- a/src/i18n.ts
++++ b/src/i18n.ts
+@@ -8,11 +8,11 @@ function currentLanguage(): Language {
+   const requested = new URLSearchParams(window.location.search).get("lang");
+   if (requested === "en" || requested === "zh-CN") return requested;
+   try {
+-    if (localStorage.getItem(preference) === "en") return "en";
++    if (localStorage.getItem(preference) === "zh-CN") return "zh-CN";
+   } catch {
+     // Private browsing may allow URL preferences only.
+   }
+-  return "zh-CN";
++  return "en";
+ }
+ 
+ export const language = currentLanguage();
+diff --git a/src/main.test.ts b/src/main.test.ts
+index 19b8120..21acfc0 100644
+--- a/src/main.test.ts
++++ b/src/main.test.ts
+@@ -234,6 +234,7 @@ const originalDialogClose = Object.getOwnPropertyDescriptor(
+ 
+ beforeAll(async () => {
+   localStorage.clear();
++  localStorage.setItem("auralis-language", "zh-CN");
+   history.replaceState(null, "", "#tuner");
+   document.body.innerHTML = '<div id="app"></div>';
+   vi.stubGlobal(
+@@ -763,8 +764,8 @@ describe("practice room integration", () => {
+       number,
+       number,
+     ];
+-    expect(firstX).toBeCloseTo(53 + 0.85 * (776 - 53));
+-    expect(lastX).toBeCloseTo(53 + 0.95 * (776 - 53));
++    expect(firstX).toBeCloseTo(27 + 0.85 * (792 - 27));
++    expect(lastX).toBeCloseTo(27 + 0.95 * (792 - 27));
+     expect(firstY).toBeGreaterThan(lastY);
+     expect(firstY).toBeLessThan(366);
+     expect(lastY).toBeGreaterThan(20);
+@@ -789,6 +790,17 @@ describe("practice room integration", () => {
+     expect(canvasContext.restore).toHaveBeenCalledOnce();
+   });
+ 
++  it("shows only the chart and transport in fullscreen melody practice", async () => {
++    await click('[data-view="songs"]');
++    const card = element(".tuner-card");
++    const transport = element(".song-transport");
++    expect(card.contains(element("#score-select"))).toBe(false);
++    await click("#chart-expand-button");
++    expect(transport.parentElement).toBe(card);
++    await click("#chart-expand-button");
++    expect(element("#song-practice-dock").contains(transport)).toBe(true);
++  });
++
+   it("restores the same chart after the expand button and native Escape cancel event", async () => {
+     const card = element(".tuner-card");
+     const canvas = element("#pitch-canvas");
+@@ -796,9 +808,6 @@ describe("practice room integration", () => {
+       element("#target-note"),
+       element("#target-frequency"),
+       element("#reference-button"),
+-      element("#score-select"),
+-      element("#listen-button"),
+-      element("#practice-button"),
+     ];
+     const dialog = element<HTMLDialogElement>("#chart-focus-dialog");
+     await click("#chart-expand-button");
+diff --git a/src/main.ts b/src/main.ts
+index dc42005..9ac6bf8 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,5 +1,6 @@
+ import { language, switchLanguage, t } from "./i18n";
+ import "./style.css";
++import "./compact.css";
+ import { registerServiceWorker } from "./pwa";
+ import {
+   composeScore,
+@@ -385,11 +386,30 @@ const chartHost = document.querySelector<HTMLElement>(".workspace")!;
+ const tunerCard = document.querySelector<HTMLElement>(".tuner-card")!;
+ const mainColumn = document.querySelector<HTMLElement>(".main-column")!;
+ const keyboardCard = $("keyboard-card");
++const songDock = $("song-practice-dock");
++const pitchChart = tunerCard.querySelector<HTMLElement>(".pitch-chart")!;
+ chartHost.prepend(keyboardCard, tunerCard);
++tunerCard.after(songDock);
++songDock.classList.add("card");
++// Readouts and chart tools float over the canvas so the plot gets the height.
++const hud = Object.assign(document.createElement("div"), { className: "chart-hud" });
++hud.append(
++  tunerCard.querySelector(".pitch-readout")!,
++  tunerCard.querySelector(".chart-tools")!,
++);
++pitchChart.append(hud, $("cent-scale"));
+ function positionTarget() {
+-  if (view === "match" && !chartExpanded)
++  if (view === "match" && !chartExpanded) {
++    // Note matching is one card: target and keyboard above the chart.
++    tunerCard.prepend(keyboardCard);
+     keyboardCard.querySelector(".card-header")!.after($("target-dock"));
+-  else $("song-practice-dock").before($("target-dock"));
++  } else {
++    chartHost.prepend(keyboardCard);
++    tunerCard.querySelector(".tuner-bottom")!.before($("target-dock"));
++  }
++  const transport = document.querySelector<HTMLElement>(".song-transport")!;
++  if (view === "songs" && chartExpanded) tunerCard.append(transport);
++  else songDock.querySelector(".score-controls")!.after(transport);
+ }
+ const inputCard = document.querySelector<HTMLElement>(".input-card")!;
+ mainColumn.insertBefore(inputCard, document.querySelector(".bottom-tip"));
+@@ -511,6 +531,9 @@ $("zoom-in").onclick = () => zoomChart(-1);
+ $("zoom-out").onclick = () => zoomChart(1);
+ syncChart();
+ 
++const rangeControls = $("chart-mode").closest(".practice-options");
++if (rangeControls) hud.append(rangeControls);
++
+ const chartDialog = document.createElement("dialog");
+ chartDialog.id = "chart-focus-dialog";
+ chartDialog.className = "chart-focus-dialog";
+@@ -2765,20 +2788,20 @@ function draw(now: number) {
+   const focus = chartMode.value === "focus";
+   const { low, high } = focus ? { low: center - radius, high: center + radius }
+     : chartMode.value === "fixed" ? { low: +lower.value, high: +upper.value } : autoRange;
+-  const top = 20,
+-    bottom = h - 34,
+-    left = 53,
+-    right = w - 24;
++  const top = view === "tuner" ? 70 : 46,
++    bottom = h - 30,
++    left = focus && radius <= 2 ? 34 : 27,
++    right = w - 8;
+   const plotHeight = Math.max(1, bottom - top);
+   const y = (m: number) => bottom - ((m - low) / (high - low)) * plotHeight;
+   const labelStep = chooseNoteLabelStep({ low, high }, plotHeight);
+-  ctx.font = "11px 'Space Grotesk', system-ui";
++  ctx.font = "10px 'Space Grotesk', system-ui";
+   ctx.lineWidth = 1;
+   if (focus && radius <= 2) {
+     for (const offset of [-radius, -radius / 2, radius / 2, radius]) {
+       const yy = y(center + offset);
+       ctx.fillStyle = "#9cacc4";
+-      ctx.fillText(`${offset > 0 ? "+" : ""}${offset * 100}¢`, 5, yy + 4);
++      ctx.fillText(`${offset > 0 ? "+" : ""}${offset * 100}¢`, 2, yy + 4);
+       ctx.fillStyle = "rgba(159,184,209,.14)";
+       ctx.fillRect(left, yy, right - left, 1);
+     }
+@@ -2794,7 +2817,7 @@ function draw(now: number) {
+     ctx.stroke();
+     if (((m % labelStep) + labelStep) % labelStep === 0) {
+       ctx.fillStyle = m % 12 === 0 ? "#bac8de" : "#7c8ca7";
+-      ctx.fillText(noteLabel(m), 10, yy + 4);
++      ctx.fillText(noteLabel(m), 3, yy + 4);
+     }
+   }
+   for (let second = 0; second <= 10; second += 2) {
+@@ -2808,7 +2831,7 @@ function draw(now: number) {
+     ctx.fillText(
+       second === 10 ? t("现在") : `−${10 - second}s`,
+       x - (second === 10 ? 18 : 7),
+-      h - 11,
++      h - 17,
+     );
+   }
+   ctx.save();
+diff --git a/src/test-setup.ts b/src/test-setup.ts
+new file mode 100644
+index 0000000..458496b
+--- /dev/null
++++ b/src/test-setup.ts
+@@ -0,0 +1,2 @@
++// The test expectations are written in Chinese, the source language.
++if (typeof localStorage !== "undefined") localStorage.setItem("auralis-language", "zh-CN");
+diff --git a/vite.config.ts b/vite.config.ts
+index a246784..7dc8419 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -5,5 +5,6 @@ export default defineConfig({
+   base: "./",
+   plugins: [offlinePwa()],
+   server: { port: 5173, strictPort: true },
+-  test: { environment: "jsdom", include: ["src/**/*.test.ts"] },
++  test: {
++    setupFiles: ["src/test-setup.ts"], environment: "jsdom", include: ["src/**/*.test.ts"] },
+ });

@@ -1,5 +1,6 @@
 import { language, switchLanguage, t } from "./i18n";
 import "./style.css";
+import "./compact.css";
 import { registerServiceWorker } from "./pwa";
 import {
   composeScore,
@@ -385,11 +386,30 @@ const chartHost = document.querySelector<HTMLElement>(".workspace")!;
 const tunerCard = document.querySelector<HTMLElement>(".tuner-card")!;
 const mainColumn = document.querySelector<HTMLElement>(".main-column")!;
 const keyboardCard = $("keyboard-card");
+const songDock = $("song-practice-dock");
+const pitchChart = tunerCard.querySelector<HTMLElement>(".pitch-chart")!;
 chartHost.prepend(keyboardCard, tunerCard);
+tunerCard.after(songDock);
+songDock.classList.add("card");
+// Readouts and chart tools float over the canvas so the plot gets the height.
+const hud = Object.assign(document.createElement("div"), { className: "chart-hud" });
+hud.append(
+  tunerCard.querySelector(".pitch-readout")!,
+  tunerCard.querySelector(".chart-tools")!,
+);
+pitchChart.append(hud, $("cent-scale"));
 function positionTarget() {
-  if (view === "match" && !chartExpanded)
+  if (view === "match" && !chartExpanded) {
+    // Note matching is one card: target and keyboard above the chart.
+    tunerCard.prepend(keyboardCard);
     keyboardCard.querySelector(".card-header")!.after($("target-dock"));
-  else $("song-practice-dock").before($("target-dock"));
+  } else {
+    chartHost.prepend(keyboardCard);
+    tunerCard.querySelector(".tuner-bottom")!.before($("target-dock"));
+  }
+  const transport = document.querySelector<HTMLElement>(".song-transport")!;
+  if (view === "songs" && chartExpanded) tunerCard.append(transport);
+  else songDock.querySelector(".score-controls")!.after(transport);
 }
 const inputCard = document.querySelector<HTMLElement>(".input-card")!;
 mainColumn.insertBefore(inputCard, document.querySelector(".bottom-tip"));
@@ -510,6 +530,9 @@ function zoomChart(direction: number) {
 $("zoom-in").onclick = () => zoomChart(-1);
 $("zoom-out").onclick = () => zoomChart(1);
 syncChart();
+
+const rangeControls = $("chart-mode").closest(".practice-options");
+if (rangeControls) hud.append(rangeControls);
 
 const chartDialog = document.createElement("dialog");
 chartDialog.id = "chart-focus-dialog";
@@ -2765,20 +2788,20 @@ function draw(now: number) {
   const focus = chartMode.value === "focus";
   const { low, high } = focus ? { low: center - radius, high: center + radius }
     : chartMode.value === "fixed" ? { low: +lower.value, high: +upper.value } : autoRange;
-  const top = 20,
-    bottom = h - 34,
-    left = 53,
-    right = w - 24;
+  const top = view === "tuner" ? 70 : 46,
+    bottom = h - 30,
+    left = focus && radius <= 2 ? 34 : 27,
+    right = w - 8;
   const plotHeight = Math.max(1, bottom - top);
   const y = (m: number) => bottom - ((m - low) / (high - low)) * plotHeight;
   const labelStep = chooseNoteLabelStep({ low, high }, plotHeight);
-  ctx.font = "11px 'Space Grotesk', system-ui";
+  ctx.font = "10px 'Space Grotesk', system-ui";
   ctx.lineWidth = 1;
   if (focus && radius <= 2) {
     for (const offset of [-radius, -radius / 2, radius / 2, radius]) {
       const yy = y(center + offset);
       ctx.fillStyle = "#9cacc4";
-      ctx.fillText(`${offset > 0 ? "+" : ""}${offset * 100}¢`, 5, yy + 4);
+      ctx.fillText(`${offset > 0 ? "+" : ""}${offset * 100}¢`, 2, yy + 4);
       ctx.fillStyle = "rgba(159,184,209,.14)";
       ctx.fillRect(left, yy, right - left, 1);
     }
@@ -2794,7 +2817,7 @@ function draw(now: number) {
     ctx.stroke();
     if (((m % labelStep) + labelStep) % labelStep === 0) {
       ctx.fillStyle = m % 12 === 0 ? "#bac8de" : "#7c8ca7";
-      ctx.fillText(noteLabel(m), 10, yy + 4);
+      ctx.fillText(noteLabel(m), 3, yy + 4);
     }
   }
   for (let second = 0; second <= 10; second += 2) {
@@ -2808,7 +2831,7 @@ function draw(now: number) {
     ctx.fillText(
       second === 10 ? t("现在") : `−${10 - second}s`,
       x - (second === 10 ? 18 : 7),
-      h - 11,
+      h - 17,
     );
   }
   ctx.save();
