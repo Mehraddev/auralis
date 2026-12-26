@@ -1,5 +1,6 @@
 import { language, switchLanguage, t } from "./i18n";
 import "./style.css";
+import { registerServiceWorker } from "./pwa";
 import {
   composeScore,
   keypadNote,
@@ -2899,3 +2900,4 @@ setView(
     : "tuner",
 );
 requestAnimationFrame(draw);
+registerServiceWorker();
