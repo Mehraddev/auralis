@@ -354,6 +354,30 @@ describe("practice room integration", () => {
     expect(localStorage.getItem("shengzhun-scores")).toBe(before);
   });
 
+  it("deletes custom and built-in scores and restores the defaults", async () => {
+    await saveMelody("待删除", "1 2 3");
+    const select = element<HTMLSelectElement>("#score-select");
+    const custom = select.value;
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    await click("#delete-score");
+    expect(select.value).toBe(custom);
+
+    confirm.mockReturnValue(true);
+    await click("#delete-score");
+    expect(localStorage.getItem("shengzhun-scores")).not.toContain("待删除");
+
+    select.value = "twinkle";
+    select.dispatchEvent(new Event("change"));
+    await click("#delete-score");
+    expect([...select.options].map((o) => o.value)).not.toContain("twinkle");
+    expect(localStorage.getItem("auralis-hidden-scores")).toContain("twinkle");
+
+    await click("#restore-scores");
+    expect([...select.options].map((o) => o.value)).toContain("twinkle");
+    expect(element<HTMLButtonElement>("#restore-scores").hidden).toBe(true);
+    confirm.mockRestore();
+  });
+
   it("loads an exact current-score copy and saves explicit pitches and fractional durations", async () => {
     await saveMelody("原谱", "1=D 6/8\n1 2_ 0");
     const original = element<HTMLSelectElement>("#score-select").value;

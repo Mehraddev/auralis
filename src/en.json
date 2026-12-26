@@ -558,5 +558,11 @@
   "预备 {0} 拍，准备开始…": "Get ready for a {0}-beat count-in…",
   "开始跟唱。": "Sing along now.",
   "先听一遍旋律，再跟着节拍唱。": "Listen first, then sing along.",
-  "最近十秒的演唱音高曲线，纵轴为音名，横轴为时间": "Live pitch over the last ten seconds, with notes on the vertical axis."
+  "最近十秒的演唱音高曲线，纵轴为音名，横轴为时间": "Live pitch over the last ten seconds, with notes on the vertical axis.",
+  "需恢复默认曲谱": "Restore defaults first",
+  "{0}恢复默认": "{0}Restore defaults",
+  "删除当前曲谱": "Delete this score",
+  "{0}删除": "{0}Delete",
+  "至少需要保留一首曲谱。请先导入或编写另一首。": "Keep at least one score. Import or create another first.",
+  "删除「{0}」？": "Delete “{0}”?"
 }

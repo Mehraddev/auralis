@@ -2076,6 +2076,7 @@ input[type="range"] {
 }
 .score-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 13px;
   padding: 0 26px 12px;
@@ -2087,7 +2088,11 @@ input[type="range"] {
   font-size: 14px;
   font-weight: 500;
 }
-.score-meta button {
+.score-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 13px;
   margin-left: auto;
 }
 .score-source {
